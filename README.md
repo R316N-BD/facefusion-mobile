@@ -61,6 +61,15 @@ Ruhs. The pipeline, the models, and the option names, defaults and ranges are Fa
 - **Keep face**: pick it instead of a source and that person is left exactly as they were
   filmed — untouched by the swapper and by the enhancer. It is how you swap everyone in a
   shot except somebody.
+- **Presets**: the **Presets** button above the processor chips saves the current swap
+  settings under a name and brings them back in one tap. A preset holds how the swap looks
+  (swapper, weights, mask, thresholds, pixel boost, tracking, enhancer, lip sync and editor
+  settings), not the clip's size or frame rate. One saved on a phone with more models
+  installed still loads here; a processor whose model is missing stays off.
+- **Share to FaceFusion Mobile**: pick it in another app's share sheet (a gallery, or an
+  image generator such as [Nightmare Mobile](https://github.com/AbrahamPaulJ/nightmare-mobile))
+  and the photo or clip opens as the swap target. Nothing is sent anywhere; the two apps stay
+  separate and only hand a file across on the phone.
 - **Batch**: queue several clips and swap them all in one run, with one source face. Each
   finished clip gets a thumbnail you can tap, and can be saved to your gallery as it lands.
 - **Pick the lips**: tap the lips button on the target, then tap one face, or several

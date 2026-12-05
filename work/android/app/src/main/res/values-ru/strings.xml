@@ -494,4 +494,14 @@
     <string name="status_cannot_read_driver">Не удалось прочитать видео движения: %1$s</string>
     <string name="status_running">Обработка…</string>
     <string name="gate_subject_driver_video">видео движения</string>
+    <string name="presets_open">Пресеты</string>
+    <string name="presets_title">Пресеты</string>
+    <string name="presets_name_hint">Название пресета</string>
+    <string name="presets_save">Сохранить текущие настройки</string>
+    <string name="presets_apply">Применить</string>
+    <string name="presets_empty">Пока нет пресетов. Назовите текущие настройки и сохраните их, чтобы вернуть одним касанием. Размер и частота кадров клипа в пресет не входят.</string>
+    <string name="presets_saved">Пресет «%1$s» сохранён.</string>
+    <string name="presets_applied">Применён «%1$s».</string>
+    <string name="presets_applied_partial">Применён «%1$s». Модель, которой нет на этом телефоне, оставлена выключенной.</string>
+    <string name="share_busy">Сначала завершите или отмените текущий запуск, затем поделитесь снова.</string>
 </resources>

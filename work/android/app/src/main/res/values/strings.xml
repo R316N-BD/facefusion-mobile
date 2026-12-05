@@ -638,4 +638,14 @@ Turning it off runs your own Swap settings instead. This is experimental: the en
     <string name="status_cannot_read_driver">Cannot read the driver: %1$s</string>
     <string name="status_running">Running…</string>
     <string name="gate_subject_driver_video">the driver video</string>
+    <string name="presets_open">Presets</string>
+    <string name="presets_title">Presets</string>
+    <string name="presets_name_hint">Preset name</string>
+    <string name="presets_save">Save current settings</string>
+    <string name="presets_apply">Apply</string>
+    <string name="presets_empty">No presets yet. Name the current settings and save them to bring them back in one tap. Clip size and frame rate are not part of a preset.</string>
+    <string name="presets_saved">Saved preset “%1$s”.</string>
+    <string name="presets_applied">Applied “%1$s”.</string>
+    <string name="presets_applied_partial">Applied “%1$s”. A model this phone does not have was left off.</string>
+    <string name="share_busy">Finish or cancel the current run first, then share again.</string>
 </resources>
