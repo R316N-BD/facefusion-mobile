@@ -314,6 +314,8 @@ fun SwapScreen(
     sourceSaved: Boolean = false,
     /** Open the kept-faces library. */
     onOpenFaces: () -> Unit = {},
+    /** Open the saved option sets. */
+    onOpenPresets: () -> Unit = {},
     /** Take a still / record a clip with the system camera, as the target. */
     onCapturePhoto: () -> Unit,
     onCaptureVideo: () -> Unit,
@@ -382,7 +384,13 @@ fun SwapScreen(
         // a control that cannot be turned off should still be visible, because the row is
         // there to say WHICH stages will run.
         run {
-            Caption(stringResource(R.string.swap_processors))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Caption(stringResource(R.string.swap_processors), Modifier.weight(1f))
+                // Applying one rewrites the options, so not while a run is using them.
+                TextButton(onOpenPresets, enabled = idle) {
+                    Text(stringResource(R.string.presets_open))
+                }
+            }
             // Styled after upstream FaceFusion's own web UI, which is what these controls
             // are a port of: ON is a solid red chip with a white label and a filled darker
             // circle holding a white tick; OFF is a plain surface chip with a flat grey

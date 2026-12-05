@@ -513,4 +513,14 @@
     <string name="status_cannot_read_driver">無法讀取驅動影片：%1$s</string>
     <string name="status_running">正在執行…</string>
     <string name="gate_subject_driver_video">驅動影片</string>
+    <string name="presets_open">預設</string>
+    <string name="presets_title">預設</string>
+    <string name="presets_name_hint">預設名稱</string>
+    <string name="presets_save">儲存目前設定</string>
+    <string name="presets_apply">套用</string>
+    <string name="presets_empty">尚無預設。為目前設定命名並儲存，即可一鍵還原。影片尺寸與影格率不包含在預設中。</string>
+    <string name="presets_saved">已儲存預設「%1$s」。</string>
+    <string name="presets_applied">已套用「%1$s」。</string>
+    <string name="presets_applied_partial">已套用「%1$s」。此手機上沒有的模型已保持關閉。</string>
+    <string name="share_busy">請先完成或取消目前的任務，然後再分享。</string>
 </resources>
