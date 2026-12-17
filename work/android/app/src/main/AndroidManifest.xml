@@ -92,6 +92,15 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Share-to: a photo or clip sent from another app (Nightmare Mobile, the
+                 gallery) becomes the swap target. Content URIs only, see
+                 MainActivity.consumeSharedTarget. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
         </activity>
 
         <service

@@ -666,6 +666,29 @@ class MainActivity : ComponentActivity() {
     private var savedFaces by mutableStateOf<List<com.facefusion.mobile.ui.SavedFace>>(emptyList())
     private var facesDialogOpen by mutableStateOf(false)
 
+    private var presetsDialogOpen by mutableStateOf(false)
+    private var presets by mutableStateOf<List<Preset>>(emptyList())
+
+    private fun savePreset(name: String) {
+        if (!PresetStore.save(this, name, opts)) return
+        presets = PresetStore.list(this)
+        toast(getString(R.string.presets_saved, name.trim().take(PresetStore.MAX_NAME)))
+    }
+
+    private fun applyPreset(p: Preset) {
+        val r = PresetStore.apply(opts, p.opts, hasHyperswap1b, hasHyperswap1c,
+                                  hasEnhancer, hasLipSyncer, hasFaceEditor)
+        applyOpts(r.opts)
+        presetsDialogOpen = false
+        toast(getString(if (r.skipped) R.string.presets_applied_partial
+                        else R.string.presets_applied, p.name))
+    }
+
+    private fun deletePreset(p: Preset) {
+        PresetStore.delete(this, p.name)
+        presets = PresetStore.list(this)
+    }
+
     private fun refreshSavedFaces() {
         savedFaces = (savedDir().listFiles() ?: emptyArray())
             .sortedBy { it.lastModified() }
@@ -1668,6 +1691,7 @@ class MainActivity : ComponentActivity() {
             setIntent(intent)
             toggleApi(on = true, lan = false, remember = false)
         }
+        if (savedInstanceState == null) consumeSharedTarget(intent)
 
         sweepOrphanedOutputs()
         probeDevice()
@@ -1910,6 +1934,7 @@ class MainActivity : ComponentActivity() {
                                 onSaveSource = ::toggleShownSourceSaved,
                                 sourceSaved = shownSourceSaved,
                                 onOpenFaces = { refreshSavedFaces(); facesDialogOpen = true },
+                                onOpenPresets = { presets = PresetStore.list(this@MainActivity); presetsDialogOpen = true },
                                 hasHyperswap1b = hasHyperswap1b,
                                 hasHyperswap1c = hasHyperswap1c,
                                 hasEnhancer = hasEnhancer,
@@ -2223,6 +2248,14 @@ class MainActivity : ComponentActivity() {
                         onDismiss = { facesDialogOpen = false },
                     )
 
+                    if (presetsDialogOpen) PresetsDialog(
+                        presets = presets,
+                        onSave = ::savePreset,
+                        onApply = ::applyPreset,
+                        onDelete = ::deletePreset,
+                        onDismiss = { presetsDialogOpen = false },
+                    )
+
                     // The live feed, filling the screen. Only while the pump is actually
                     // running: fullscreen over a stopped session is a black rectangle that
                     // will never get a frame, and Back is the only way out of it.
@@ -2348,7 +2381,38 @@ class MainActivity : ComponentActivity() {
             intent.removeExtra("api")
             toggleApi(on = true, lan = false, remember = false)
         }
+        consumeSharedTarget(intent)
         setIntent(intent)
+    }
+
+    /**
+     * A photo or clip shared TO this app becomes the swap target, as if it had been picked.
+     *
+     * ⚠ This Activity is exported, so the URI is untrusted. Only `content://` is taken:
+     * a `file://` URI would be opened with THIS app's permissions and could name its
+     * private files. Our own FileProvider's authority is refused for the same reason --
+     * nothing legitimate shares that to us. The sender's read grant covers the copy
+     * loadTarget makes straight away.
+     *
+     * CONSUMED, like the `api` extra: the launch intent is handed back on every
+     * re-creation, and a share replayed would swap the target under the user.
+     */
+    private fun consumeSharedTarget(i: Intent?) {
+        if (i == null || i.action != Intent.ACTION_SEND) return
+        val uri = androidx.core.content.IntentCompat
+            .getParcelableExtra(i, Intent.EXTRA_STREAM, Uri::class.java) ?: return
+        i.removeExtra(Intent.EXTRA_STREAM)
+        i.action = null
+        if (uri.scheme != "content" || uri.authority == "$packageName.fileprovider") return
+        val type = i.type ?: contentResolver.getType(uri) ?: return
+        if (!type.startsWith("image/") && !type.startsWith("video/")) return
+        if (busy || preparing || liveRunning) {
+            toast(getString(R.string.share_busy))
+            return
+        }
+        screen = Screen.Swap
+        batchQueue = emptyList()
+        loadTarget(uri)
     }
 
     /**

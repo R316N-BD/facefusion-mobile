@@ -510,4 +510,14 @@
     <string name="status_cannot_read_driver">无法读取驱动视频：%1$s</string>
     <string name="status_running">正在运行…</string>
     <string name="gate_subject_driver_video">驱动视频</string>
+    <string name="presets_open">预设</string>
+    <string name="presets_title">预设</string>
+    <string name="presets_name_hint">预设名称</string>
+    <string name="presets_save">保存当前设置</string>
+    <string name="presets_apply">应用</string>
+    <string name="presets_empty">还没有预设。为当前设置命名并保存，即可一键恢复。视频尺寸和帧率不包含在预设中。</string>
+    <string name="presets_saved">已保存预设“%1$s”。</string>
+    <string name="presets_applied">已应用“%1$s”。</string>
+    <string name="presets_applied_partial">已应用“%1$s”。此手机上没有的模型已保持关闭。</string>
+    <string name="share_busy">请先完成或取消当前任务，然后再分享。</string>
 </resources>
